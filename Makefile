@@ -80,7 +80,7 @@ fmt: ## Check formatting
 .PHONY: codespell
 codespell: ## Run codespell
 	@echo "running codespell"
-	@codespell -S ./vendor,go.mod,go.sum,./.git,*_test.go
+	@codespell -S ./.git,./zig-out/
 
 _HLP_TGTS_RX = '^[[:print:]]+:.*?\#\# .*$$'
 _HLP_TGTS_CMD = grep -E $(_HLP_TGTS_RX) $(MAKEFILE_LIST)
@@ -91,5 +91,5 @@ help: ## Print listing of key targets with their descriptions
 	@printf $(_HLPFMT) "Target:" "Description:"
 	@printf $(_HLPFMT) "--------------" "--------------------"
 	@$(_HLP_TGTS_CMD) | sort | \
-		@awk 'BEGIN {FS = ":(.*)?## "}; \
+		awk 'BEGIN {FS = ":(.*)?## "}; \
 			{printf $(_HLPFMT), $$1, $$2}'

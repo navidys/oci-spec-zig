@@ -1,6 +1,5 @@
 const std = @import("std");
 const Allocator = std.mem.Allocator;
-const fs = std.fs;
 
 /// reads content of a given file path
 pub fn readFileContent(allocator: Allocator, file_path: []const u8) ![]u8 {
@@ -34,7 +33,7 @@ pub fn writeFileContent(allocator: Allocator, file_path: []const u8, content: []
     const io = writer_thread.io();
     const cwd = std.Io.Dir.cwd();
 
-    const file = try cwd.createFile(io, file_path, fs.File.CreateFlags{ .read = false });
+    const file = try cwd.createFile(io, file_path, .{});
 
     defer file.close(io);
 
