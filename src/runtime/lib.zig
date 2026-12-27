@@ -1,3 +1,4 @@
+const Allocator = @import("std").mem.Allocator;
 const spec = @import("spec.zig");
 const define = @import("define.zig");
 const version = @import("version.zig");
@@ -72,10 +73,10 @@ pub const ConsoleSize = define.ConsoleSize;
 pub const User = define.User;
 pub const VERSION = version.VERSION;
 
-pub fn defaultMountPoints() ![]define.Mount {
-    return try define.getDefaultMounts();
+pub fn defaultMountPoints(allocator: Allocator) ![]define.Mount {
+    return try define.getDefaultMounts(allocator);
 }
 
-pub fn defaultRootlessMountPoints() ![]define.Mount {
-    return try define.getDefaultRootlessMounts();
+pub fn defaultRootlessMountPoints(allocator: Allocator) ![]define.Mount {
+    return try define.getDefaultRootlessMounts(allocator);
 }

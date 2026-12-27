@@ -127,7 +127,7 @@ pub const Spec = struct {
 
     /// Attempts to write an image configuration to a file as JSON. If the file already exists, it
     pub fn toFile(self: @This(), allocator: Allocator, file_path: []const u8) !void {
-        const content = try self.toString();
+        const content = try self.toString(allocator);
         const content_newline = try std.mem.concat(
             allocator,
             u8,
@@ -139,7 +139,7 @@ pub const Spec = struct {
 
     /// Attempts to write an image configuration to a file as pretty printed JSON. If the file already exists, it
     pub fn toFilePretty(self: @This(), allocator: Allocator, file_path: []const u8) !void {
-        const content = try self.toStringPretty();
+        const content = try self.toStringPretty(allocator);
         const content_newline = try std.mem.concat(
             allocator,
             u8,

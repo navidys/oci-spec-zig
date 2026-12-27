@@ -1,10 +1,10 @@
 const std = @import("std");
 
-const MIN_ZIG_VERSION = "0.16.0";
+const MIN_ZIG_VERSION = "0.17.1";
 
 pub fn build(b: *std.Build) void {
     if (comptime !checkVersion())
-        @compileError("Please! Update zig toolchain >= 0.16.0!");
+        @compileError("Please! Update zig toolchain >= " ++ MIN_ZIG_VERSION ++ "!");
 
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
@@ -81,9 +81,9 @@ pub fn build(b: *std.Build) void {
 
     const fmt = b.addFmt(.{
         .paths = &.{
-            "src/",
-            "build.zig",
-            "build.zig.zon",
+            b.path("src/"),
+            b.path("build.zig"),
+            b.path("build.zig.zon"),
         },
         .check = true,
     });

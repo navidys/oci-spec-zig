@@ -66,7 +66,7 @@ pub const ArtifactManifest = struct {
 
     /// Attempts to write the artifact manifest to a file as JSON. If the file already exists, it
     pub fn toFile(self: @This(), allocator: Allocator, file_path: []const u8) !void {
-        const content = try self.toString();
+        const content = try self.toString(allocator);
 
         try utils.writeFileContent(allocator, file_path, content);
     }

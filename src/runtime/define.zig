@@ -75,9 +75,9 @@ pub const ExecCPUAffinity = struct {
 };
 
 pub fn getDefaultRootlessMounts(allocator: Allocator) ![]Mount {
-    var mounts: std.ArrayListUnmanaged(Mount) = .{};
+    var mounts: std.ArrayListUnmanaged(Mount) = .empty;
 
-    var pts_opts: std.ArrayListUnmanaged([]const u8) = .{};
+    var pts_opts: std.ArrayListUnmanaged([]const u8) = .empty;
     try pts_opts.append(allocator, "nosuid");
     try pts_opts.append(allocator, "noexec");
     try pts_opts.append(allocator, "newinstance");
@@ -90,7 +90,7 @@ pub fn getDefaultRootlessMounts(allocator: Allocator) ![]Mount {
         .options = try pts_opts.toOwnedSlice(allocator),
     });
 
-    var sys_opts: std.ArrayListUnmanaged([]const u8) = .{};
+    var sys_opts: std.ArrayListUnmanaged([]const u8) = .empty;
     try sys_opts.append(allocator, "nosuid");
     try sys_opts.append(allocator, "noexec");
     try sys_opts.append(allocator, "nodev");
@@ -107,14 +107,14 @@ pub fn getDefaultRootlessMounts(allocator: Allocator) ![]Mount {
 }
 
 pub fn getDefaultMounts(allocator: Allocator) ![]Mount {
-    var mounts: std.ArrayListUnmanaged(Mount) = .{};
+    var mounts: std.ArrayListUnmanaged(Mount) = .empty;
     try mounts.append(allocator, Mount{
         .destination = "/proc",
         .type = "proc",
         .source = "proc",
     });
 
-    var dev_opts: std.ArrayListUnmanaged([]const u8) = .{};
+    var dev_opts: std.ArrayListUnmanaged([]const u8) = .empty;
     try dev_opts.append(allocator, "nosuid");
     try dev_opts.append(allocator, "strictatime");
     try dev_opts.append(allocator, "mode=755");
@@ -126,7 +126,7 @@ pub fn getDefaultMounts(allocator: Allocator) ![]Mount {
         .options = try dev_opts.toOwnedSlice(allocator),
     });
 
-    var pts_opts: std.ArrayListUnmanaged([]const u8) = .{};
+    var pts_opts: std.ArrayListUnmanaged([]const u8) = .empty;
     try pts_opts.append(allocator, "nosuid");
     try pts_opts.append(allocator, "noexec");
     try pts_opts.append(allocator, "newinstance");
@@ -140,7 +140,7 @@ pub fn getDefaultMounts(allocator: Allocator) ![]Mount {
         .options = try pts_opts.toOwnedSlice(allocator),
     });
 
-    var shm_opts: std.ArrayListUnmanaged([]const u8) = .{};
+    var shm_opts: std.ArrayListUnmanaged([]const u8) = .empty;
     try shm_opts.append(allocator, "nosuid");
     try shm_opts.append(allocator, "noexec");
     try shm_opts.append(allocator, "nodev");
@@ -153,7 +153,7 @@ pub fn getDefaultMounts(allocator: Allocator) ![]Mount {
         .options = try shm_opts.toOwnedSlice(allocator),
     });
 
-    var mqueue_opts: std.ArrayListUnmanaged([]const u8) = .{};
+    var mqueue_opts: std.ArrayListUnmanaged([]const u8) = .empty;
     try mqueue_opts.append(allocator, "nosuid");
     try mqueue_opts.append(allocator, "noexec");
     try mqueue_opts.append(allocator, "nodev");
@@ -164,7 +164,7 @@ pub fn getDefaultMounts(allocator: Allocator) ![]Mount {
         .options = try mqueue_opts.toOwnedSlice(allocator),
     });
 
-    var sys_opts: std.ArrayListUnmanaged([]const u8) = .{};
+    var sys_opts: std.ArrayListUnmanaged([]const u8) = .empty;
     try sys_opts.append(allocator, "nosuid");
     try sys_opts.append(allocator, "noexec");
     try sys_opts.append(allocator, "nodev");
@@ -176,7 +176,7 @@ pub fn getDefaultMounts(allocator: Allocator) ![]Mount {
         .options = try sys_opts.toOwnedSlice(allocator),
     });
 
-    var cgroup_opts: std.ArrayListUnmanaged([]const u8) = .{};
+    var cgroup_opts: std.ArrayListUnmanaged([]const u8) = .empty;
     try cgroup_opts.append(allocator, "nosuid");
     try cgroup_opts.append(allocator, "noexec");
     try cgroup_opts.append(allocator, "nodev");
